@@ -37,13 +37,23 @@ Unfortunately, that means that through no fault of your own, you'll get a dialog
 Currently, this is by design. You can set the Preview version of the Windows Terminal as the Default Terminal, but not the Stable version. We're currently working through a few more bugs that we'd like to get sorted before allowing the Stable version to be set as the Default Terminal on Windows.
 Windows 11 is shipping a new OS feature we're calling "defterm" - the ability to set the default terminal application for console launches in Windows. This was originally tracked in #492, #5000. This feature initially shipped in Terminal Preview version [`v1.9.1445.0`](https://github.com/microsoft/terminal/releases/tag/v1.9.1445.0).
 
-As of writing, this feature is still only available with "Preview" versions of the Terminal. There are two different versions of the Terminal available:
+As of writing, this feature is still only available in "Preview" versions of the Terminal, and Stable versions 1.11+. There are two different versions of the Terminal available:
 * [Windows Terminal Preview](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n8g5rfz9xk3?activetab=pivot:overviewtab) (which we refer to as "preview").
 * [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) (which we call "stable" or "release")
 
 Stable is usually one minor version behind the Preview version, +/- a couple features. If you're wondering why the Terminal doesn't appear in the dropdown, then this is why.
 
 If you only have "Windows Terminal" (stable) installed, you will not see the Terminal in the Settings app for the Default Terminal setting.
+
+### Launching the Windows Terminal as the Default Terminal doesn't work - it opens the vintage console window instead!
+
+There could be multiple causes to this:
+* Launching elevated commandline applications won't open in the Terminal. Unfortunately, this is by design right now. Due to a limitation in the app platform it is impossible for Terminal to be "discovered" as the handler when the application that needs a terminal is running elevated. We're working on this, but this is something that needs OS-side work to resolve.
+* In v1.12.2931.0 Preview and v1.11.2921.0 Stable or below, you'll need to have the VC Redistributable installed.   
+  ![image](https://user-images.githubusercontent.com/18356694/139054972-77aaeed4-876f-4362-98e9-74631c85f144.png)
+
+  This is often installed alongside other applications as a dependency, but on fresh Windows installs, it might not be present yet. 
+* If you're still running into issues, then please file a new issue! We're probably going to ask you to follow [these steps](https://github.com/microsoft/terminal/issues/11529#issuecomment-948649578).
 
 ### The Terminal window disappears immediately on launch!
 
