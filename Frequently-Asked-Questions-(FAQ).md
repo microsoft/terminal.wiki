@@ -31,30 +31,6 @@ Unfortunately, that means that through no fault of your own, you'll get a dialog
 * Either reboot or
 * choose to "Repair" the Terminal application in the "All apps" list in Settings.
 
-
-### Unable to set Windows Terminal as the Default Terminal on Windows 11
-
-Currently, this is by design. You can set the Preview version of the Windows Terminal as the Default Terminal, but not the Stable version. We're currently working through a few more bugs that we'd like to get sorted before allowing the Stable version to be set as the Default Terminal on Windows.
-Windows 11 is shipping a new OS feature we're calling "defterm" - the ability to set the default terminal application for console launches in Windows. This was originally tracked in #492, #5000. This feature initially shipped in Terminal Preview version [`v1.9.1445.0`](https://github.com/microsoft/terminal/releases/tag/v1.9.1445.0).
-
-As of writing, this feature is still only available in "Preview" versions of the Terminal, and Stable versions 1.11+. There are two different versions of the Terminal available:
-* [Windows Terminal Preview](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n8g5rfz9xk3?activetab=pivot:overviewtab) (which we refer to as "preview").
-* [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) (which we call "stable" or "release")
-
-Stable is usually one minor version behind the Preview version, +/- a couple features. If you're wondering why the Terminal doesn't appear in the dropdown, then this is why.
-
-If you only have "Windows Terminal" (stable) installed, you will not see the Terminal in the Settings app for the Default Terminal setting.
-
-### Launching the Windows Terminal as the Default Terminal doesn't work - it opens the vintage console window instead!
-
-There could be multiple causes to this:
-* Launching elevated commandline applications won't open in the Terminal. Unfortunately, this is by design right now. Due to a limitation in the app platform it is impossible for Terminal to be "discovered" as the handler when the application that needs a terminal is running elevated. We're working on this, but this is something that needs OS-side work to resolve.
-* In v1.12.2931.0 Preview and v1.11.2921.0 Stable or below, you'll need to have the VC Redistributable installed.   
-  ![image](https://user-images.githubusercontent.com/18356694/139054972-77aaeed4-876f-4362-98e9-74631c85f144.png)
-
-  This is often installed alongside other applications as a dependency, but on fresh Windows installs, it might not be present yet. 
-* If you're still running into issues, then please file a new issue! We're probably going to ask you to follow [these steps](https://github.com/microsoft/terminal/issues/11529#issuecomment-948649578).
-
 ### The Terminal window disappears immediately on launch!
 
 Before filing a bug, please check your settings file to see if you have `"closeOnExit": "always"` set. It's possible that the Terminal window is closing when the shell application closed immediately, or it's possible that the commandline failed to launch entirely. `"closeOnExit": "graceful"` will help debug if that's the case.
@@ -112,6 +88,35 @@ This happens because packaged applications need to be installed for the Admin ac
 
 Every couple of weeks (time permitting), one of our team members merges the changes from this repository's `main` branch into an internal mirror's `inbox` branch. Once that happens, another tool called `git2git` migrates the tree from that internal mirror into a directory on our team's branch in the Windows OS git repository. Some weeks later, that branch's content has made its way to `main`, which is approximately where Insider builds come from. The time it takes to get from our team's branch to the Windows `main` branch is dependent on many factors, so it can range from 2-6 weeks. 
 
+## Default Terminal
+
+### Unable to set Windows Terminal as the Default Terminal on Windows 11
+
+Currently, this is by design. You can set the Preview version of the Windows Terminal as the Default Terminal, but not the Stable version. We're currently working through a few more bugs that we'd like to get sorted before allowing the Stable version to be set as the Default Terminal on Windows.
+Windows 11 is shipping a new OS feature we're calling "defterm" - the ability to set the default terminal application for console launches in Windows. This was originally tracked in #492, #5000. This feature initially shipped in Terminal Preview version [`v1.9.1445.0`](https://github.com/microsoft/terminal/releases/tag/v1.9.1445.0).
+
+As of writing, this feature is still only available in "Preview" versions of the Terminal, and Stable versions 1.11+. There are two different versions of the Terminal available:
+* [Windows Terminal Preview](https://www.microsoft.com/en-us/p/windows-terminal-preview/9n8g5rfz9xk3?activetab=pivot:overviewtab) (which we refer to as "preview").
+* [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) (which we call "stable" or "release")
+
+Stable is usually one minor version behind the Preview version, +/- a couple features. If you're wondering why the Terminal doesn't appear in the dropdown, then this is why.
+
+If you only have "Windows Terminal" (stable) installed, you will not see the Terminal in the Settings app for the Default Terminal setting.
+
+### Launching the Windows Terminal as the Default Terminal doesn't work - it opens the vintage console window instead!
+
+There could be multiple causes to this:
+* Launching elevated commandline applications won't open in the Terminal. Unfortunately, this is by design right now. Due to a limitation in the app platform it is impossible for Terminal to be "discovered" as the handler when the application that needs a terminal is running elevated. We're working on this, but this is something that needs OS-side work to resolve.
+* In v1.12.2931.0 Preview and v1.11.2921.0 Stable or below, you'll need to have the VC Redistributable installed.   
+  ![image](https://user-images.githubusercontent.com/18356694/139054972-77aaeed4-876f-4362-98e9-74631c85f144.png)
+
+  This is often installed alongside other applications as a dependency, but on fresh Windows installs, it might not be present yet. 
+* If you're still running into issues, then please file a new issue! We're probably going to ask you to follow [these steps](https://github.com/microsoft/terminal/issues/11529#issuecomment-948649578).
+
+### Will the default terminal functionality be coming to Windows 10?
+
+Nope. That feature is going to remain a Windows 11-only feature. It's powered by a fairly large feature change to the OS, which is unlikely to be serviced as a "bugfix" to earlier OS versions.
+
 ## Transparency
 
 ### Why does acrylic not work?
@@ -124,7 +129,11 @@ We're currently using [#7158] to track adding support for "enable acrylic even f
 
 ### Can I have non-blurred transparency?
 
-This is currently in a pull request! Please check out https://github.com/microsoft/terminal/pull/11180.
+Yes! As of Terminal v1.12.2922.0, this feature is supported **on Windows 11**.
+
+### Can I have non-blurred transparency on Windows 10?
+
+Soon<sup>TM</sup>. We're working with the servicing folks to make this happen. The API we're using to achieve unblurred transparency is actually broken on Windows 10, so we need to get the fix for that serviced down to Windows 10.
 
 ## Quake Mode & Global Summon
 
