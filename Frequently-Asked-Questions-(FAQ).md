@@ -76,6 +76,16 @@ This is something that can happen intermittently whenever the Terminal is update
 
 Most of the time, you can resolve this by toggling the App Execution Alias for WT off then on the screen at https://stackoverflow.com/a/66539884/1743
 
+### `wt` from the File Explorer address bar doesn't work!
+
+If you try typing `wt` at the explorer address bar, you'll notice that the Terminal doesn't open at that path, it instead uses your `startingDirectory`. This is unlike `cmd` or `pwsh`, which _will_ inherit the current path of explorer correctly. Unfortunately, this is a complicated situation - there's no good way to determine that the Terminal was launched in this way. There are more details in [this comment](https://github.com/microsoft/terminal/issues/878#issuecomment-579508860). Fortunately, there is an easy workaround. Simply type 
+
+```
+wt -d .
+```
+
+instead. That `-d .` will tell the Terminal to use explorer's CWD as the `startingDirectory` instead!
+
 ### Windows Terminal fails to run as Administrator
 
 This can happen often if you're running the Terminal from a user profile that is _not_ an administrator, **AND** the Terminal isn't installed for your Admin account on this machine. You might see an error message like:
