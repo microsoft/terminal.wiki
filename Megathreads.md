@@ -35,7 +35,7 @@ This is a list of all the megathreads we're currently tracking, and a brief summ
 * [ ] [#8888] - Quake Mode & Global Summon
 * [ ] [#9001] - Infinite buffer support follow-ups
 * [ ] [#10563] - vtebench tracking issue 
-
+* [ ] [#9999] - AtlasEngine bugs and missing features (`experimental.useAtlasEngine`)
 
 ### Things probably needing threads
 
@@ -68,4 +68,5 @@ This is a list of all the megathreads we're currently tracking, and a brief summ
 [#7001]: https://github.com/microsoft/terminal/issues/7001
 [#8888]: https://github.com/microsoft/terminal/issues/8888
 [#9001]: https://github.com/microsoft/terminal/issues/9001
+[#9999]: https://github.com/microsoft/terminal/issues/9999
 [#10563]: https://github.com/microsoft/terminal/issues/10563
