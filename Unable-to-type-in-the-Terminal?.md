@@ -1,6 +1,6 @@
 _(This post is largely taken from discussion in [#8045], [#4448], and [#9890])_
 
-Are you unable to type in the Windows Terminal, but every other application on your system seems to be running fine? Then you might need to manually enable the "Touch, Keyboard, and Handwriting Panel Service" in the OS. 
+Are you unable to type in the Windows Terminal, but every other application on your system seems to be running fine? Then you might need to manually enable the "Touch, Keyboard, and Handwriting Panel Service" in the OS. This (admittedly, poorly named) service is in charge of maintaining the modern input stack, which includes _keyboard_ input. 
 
 You can confirm that the "Touch Keyboard and Handwriting Panel" service is running with the command:
 
