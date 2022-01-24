@@ -94,6 +94,13 @@ This can happen often if you're running the Terminal from a user profile that is
 
 This happens because packaged applications need to be installed for the Admin account to be able to be run elevated. **To fix this**: install the Terminal for your Admin account as well. There are more details in [#7806]. We're working with the platform team to try and fix this issue, and get the fix brought to downlevel Windows versions. We'll update this if this issue is resolved. 
 
+### Can you run the Terminal as an Admin from the taskbar?
+
+Yes you can! It just requires a second right click. Right click on the taskbar entry, then right click on the app name (Windows Terminal), to reveal the "run as administrator" option.
+
+![image](https://user-images.githubusercontent.com/18356694/150791531-d2ce99dd-e0b5-4d68-bf50-d642dbeff6fb.png)
+
+
 ### How do changes to the console in this repo get to `conhost.exe` in the OS?
 
 Every couple of weeks (time permitting), one of our team members merges the changes from this repository's `main` branch into an internal mirror's `inbox` branch. Once that happens, another tool called `git2git` migrates the tree from that internal mirror into a directory on our team's branch in the Windows OS git repository. Some weeks later, that branch's content has made its way to `main`, which is approximately where Insider builds come from. The time it takes to get from our team's branch to the Windows `main` branch is dependent on many factors, so it can range from 2-6 weeks. 
