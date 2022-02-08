@@ -35,6 +35,12 @@ Unfortunately, that means that through no fault of your own, you'll get a dialog
 
 Before filing a bug, please check your settings file to see if you have `"closeOnExit": "always"` set. It's possible that the Terminal window is closing when the shell application closed immediately, or it's possible that the commandline failed to launch entirely. `"closeOnExit": "graceful"` will help debug if that's the case.
 
+### Version XYZ was just released, why doesn't it show up as an update in the Store?
+
+This unfortunately happens [every](https://github.com/microsoft/terminal/issues/11622) [release](https://github.com/microsoft/terminal/issues/12403). The Store doesn't necessarily roll out the updates uniformly. If you install the `.msixbundle` off our [Releases page](https://github.com/microsoft/terminal/releases), then it'll stay linked to the Store version and still auto-update in the future, if you manually want to hop to the next version without waiting for the Store. 
+
+Sorry for the inconvenience, and thanks for your enthusiasm for staying on the latest version!
+
 ### Can I use the Terminal on (Windows 7, Windows Server 2019, any other down-level Windows version)
 
 Unfortunately no, and we have no plans to make the Terminal available on operating systems below version 1903. There are some important operating system features we depend on. Namely:
