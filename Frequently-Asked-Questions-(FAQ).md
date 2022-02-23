@@ -37,7 +37,7 @@ Before filing a bug, please check your settings file to see if you have `"closeO
 
 ### Version XYZ was just released, why doesn't it show up as an update in the Store?
 
-This unfortunately happens [every](https://github.com/microsoft/terminal/issues/11622) [release](https://github.com/microsoft/terminal/issues/12403). The Store doesn't necessarily roll out the updates uniformly. If you install the `.msixbundle` off our [Releases page](https://github.com/microsoft/terminal/releases), then it'll stay linked to the Store version and still auto-update in the future, if you manually want to hop to the next version without waiting for the Store. 
+This unfortunately happens [every](https://github.com/microsoft/terminal/issues/11622) [release](https://github.com/microsoft/terminal/issues/12403). We're using a ring-based rollout system for the Terminal. We need to be more cautious with the stable build, given how many users it could potentially impact if something were to be wrong with it. For example, [our CI absolutely blew up ALL localization in the first 1.12 release](https://github.com/microsoft/terminal/issues/12351). That's not the kind of thing you want to roll out immediately to everyone using the Terminal 😅. If you install the `.msixbundle` off our [Releases page](https://github.com/microsoft/terminal/releases), then it'll stay linked to the Store version and still auto-update in the future, if you manually want to hop to the next version without waiting for the Store. 
 
 Sorry for the inconvenience, and thanks for your enthusiasm for staying on the latest version!
 
