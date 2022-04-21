@@ -31,6 +31,10 @@ Unfortunately, that means that through no fault of your own, you'll get a dialog
 * Either reboot or
 * choose to "Repair" the Terminal application in the "All apps" list in Settings.
 
+![repair-terminal-windows-11](https://user-images.githubusercontent.com/18356694/164486825-c6e58a0e-51d9-4e15-a6bc-0636c44054bc.gif)
+
+**FORTUNATELY**, we think we've got a fix for this issue finally nailed down in [#12904](https://github.com/microsoft/terminal/pull/12904)
+
 ### The Terminal window disappears immediately on launch!
 
 Before filing a bug, please check your settings file to see if you have `"closeOnExit": "always"` set. It's possible that the Terminal window is closing when the shell application closed immediately, or it's possible that the commandline failed to launch entirely. `"closeOnExit": "graceful"` will help debug if that's the case.
