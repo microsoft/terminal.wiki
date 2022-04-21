@@ -14,19 +14,21 @@ Area | Owner(s) | Github Handles
 -- | -- | --
 Accessibility | Carlos Zamora | @carlos-zamora
 Command Palette | Mike Griese | @zadjii-msft, @don-vito<sup>(1)</sup>
-`conhost.exe` | Michael Niksa | @miniksa
+`conhost.exe` | Michael Niksa, Mike Griese | @miniksa<sup>(2)</sup>, @zadjii-msft
 ConPTY | Mike Griese | @zadjii-msft
-Default Terminal | Michael Niksa | @miniksa
+Default Terminal | Michael Niksa | @miniksa<sup>(2)</sup>
 Hyperlinks | Pankaj Bhojwani | @PankajBhojwani
-Jumplist | Leon Liang | @leonMSFT
+Jumplist | Leon Liang | @leonMSFT<sup>(2)</sup>
 Mouse Input | Carlos Zamora, Pankaj Bhojwani  | @carlos-zamora, @PankajBhojwani
 Panes | Mike Griese, Pankaj Bhojwani | @zadjii-msft, @PankajBhojwani
-Rendering | Michael Niksa | @miniksa
+Rendering | Michael Niksa, Leonard Hecker | @miniksa<sup>(2)</sup>, @lhecker
 Selection | Carlos Zamora | @carlos-zamora
-Settings Model | Mike Griese, Carlos Zamora | @zadjii-msft, @carlos-zamora
+Settings Model | Mike Griese, Carlos Zamora, Leonard Hecker | @zadjii-msft, @carlos-zamora, @lhecker
 Settings UI | Carlos Zamora | @carlos-zamora
-Text Buffer | Michael Niksa, Dustin Howett | @miniksa, @dhowett
-VT Support | Mike Griese, Michael Niksa | @zadjii-msft, @miniksa, @j4james<sup>(1)</sup>
+Text Buffer | Michael Niksa, Dustin Howett | @miniksa<sup>(2)</sup>, @dhowett
+VT Support | Mike Griese, Michael Niksa | @zadjii-msft, @miniksa<sup>(2)</sup>, @j4james<sup>(1)</sup>
 `wt.exe` Commandline Args | Mike Griese | @zadjii-msft
 
 <sup>(1)</sup>: These contributors are not members of the Terminal team, but their consistent contributions to these areas, and general knowledge in these areas, means they are effectively area owners as well.
+
+<sup>(2)</sup>: These contributors were previously members of the Terminal team, and remain subject matter experts.
