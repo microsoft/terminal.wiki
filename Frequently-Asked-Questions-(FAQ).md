@@ -140,6 +140,10 @@ There could be multiple causes to this:
   This is often installed alongside other applications as a dependency, but on fresh Windows installs, it might not be present yet. 
 * If you're still running into issues, then please file a new issue! We're probably going to ask you to follow [these steps](https://github.com/microsoft/terminal/issues/11529#issuecomment-948649578).
 
+### Where is the default terminal setting on Windows 10?
+
+As of writing this, the default terminal feature is only available in Windows 11. Even if you install a 1.12+ build on Windows 10, the setting won't be available. 
+
 ### Will the default terminal functionality be coming to Windows 10?
 
 Nope. That feature is going to remain a Windows 11-only feature. It's powered by a fairly large feature change to the OS, which is unlikely to be serviced as a "bugfix" to earlier OS versions.
