@@ -19,6 +19,12 @@ The settings file can be found in the following location:
 
 Additionally in that directory is the `state.json` file, which contains additional state that the Terminal generates at runtime.
 
+### I tried to duplicate a tab/pane, and it didn't duplicate the CWD. What gives?
+
+First, make sure you've actually configured your shell to tell the Terminal what the CWD is. 
+
+Refer to: [Opening a tab or pane in the same directory in Windows Terminal](https://docs.microsoft.com/en-us/windows/terminal/tutorials/new-tab-same-directory)
+
 ### Unable to find the selected font "Cascadia Mono"
 
 There is a bug in the application deployment platform on recent versions of Windows that results in the Cascadia Mono font (the default font) being unreadable.
@@ -222,7 +228,10 @@ This is a small list of FAQ-like questions that have had lengthy replies in the 
 - [Output Processing between "Far East" and "Western"](https://github.com/microsoft/terminal/blob/main/doc/Niksa.md#fesb)
 - [Why do we not backport things?](https://github.com/microsoft/terminal/blob/main/doc/Niksa.md#backport)
 - [Why can't we have mixed elevated and non-elevated tabs in the Terminal?](https://github.com/microsoft/terminal/blob/main/doc/Niksa.md#elevation)
-- [What's the difference between a shell and a terminal?](https://github.com/microsoft/terminal/blob/main/doc/Niksa.md#shell-vs-terminal)
+- [What's the difference between a shell and a terminal?](https://github.com/microsoft/terminal/blob/main/doc/Niksa.md#shell-vs-terminal);
+- Why do we feel like using an env var to identify the Terminal is a bad idea?
+  - https://github.com/microsoft/terminal/issues/7434#issuecomment-1211335449
+  - Consider launching CMD.exe with the Terminal set as the "default terminal emulator" - CMD is started first, then WT is started, and the two are connected by the OS. CMD is started before the Terminal is, so there's never any chance for the Terminal to set something like `WT_SESSION`, `TERM`, `TERM_PROGRAM`, `COLORTERM`, etc, inside of cmd.exe's process space. 
 
 [#603]: https://github.com/microsoft/terminal/issues/603
 [#5727]: https://github.com/microsoft/terminal/issues/5727
