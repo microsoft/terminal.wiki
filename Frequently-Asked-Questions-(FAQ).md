@@ -19,6 +19,12 @@ The settings file can be found in the following location:
 
 Additionally in that directory is the `state.json` file, which contains additional state that the Terminal generates at runtime.
 
+### Version XYZ was just released, why doesn't it show up as an update in the Store?
+
+This unfortunately happens [every](https://github.com/microsoft/terminal/issues/11622) [release](https://github.com/microsoft/terminal/issues/12403). We're using a ring-based rollout system for the Terminal. We need to be more cautious with the stable build, given how many users it could potentially impact if something were to be wrong with it. For example, [our CI absolutely blew up ALL localization in the first 1.12 release](https://github.com/microsoft/terminal/issues/12351). That's not the kind of thing you want to roll out immediately to everyone using the Terminal 😅. If you install the `.msixbundle` off our [Releases page](https://github.com/microsoft/terminal/releases), then it'll stay linked to the Store version and still auto-update in the future, if you manually want to hop to the next version without waiting for the Store. 
+
+Sorry for the inconvenience, and thanks for your enthusiasm for staying on the latest version!
+
 ### I tried to duplicate a tab/pane, and it didn't duplicate the CWD. What gives?
 
 First, make sure you've actually configured your shell to tell the Terminal what the CWD is. 
@@ -44,12 +50,6 @@ Unfortunately, that means that through no fault of your own, you'll get a dialog
 ### The Terminal window disappears immediately on launch!
 
 Before filing a bug, please check your settings file to see if you have `"closeOnExit": "always"` set. It's possible that the Terminal window is closing when the shell application closed immediately, or it's possible that the commandline failed to launch entirely. `"closeOnExit": "graceful"` will help debug if that's the case.
-
-### Version XYZ was just released, why doesn't it show up as an update in the Store?
-
-This unfortunately happens [every](https://github.com/microsoft/terminal/issues/11622) [release](https://github.com/microsoft/terminal/issues/12403). We're using a ring-based rollout system for the Terminal. We need to be more cautious with the stable build, given how many users it could potentially impact if something were to be wrong with it. For example, [our CI absolutely blew up ALL localization in the first 1.12 release](https://github.com/microsoft/terminal/issues/12351). That's not the kind of thing you want to roll out immediately to everyone using the Terminal 😅. If you install the `.msixbundle` off our [Releases page](https://github.com/microsoft/terminal/releases), then it'll stay linked to the Store version and still auto-update in the future, if you manually want to hop to the next version without waiting for the Store. 
-
-Sorry for the inconvenience, and thanks for your enthusiasm for staying on the latest version!
 
 ### Can I use the Terminal on (Windows 7, Windows Server 2019, any other down-level Windows version)
 
@@ -116,6 +116,18 @@ Yes you can! It just requires a second right click. Right click on the taskbar e
 
 ![image](https://user-images.githubusercontent.com/18356694/150791531-d2ce99dd-e0b5-4d68-bf50-d642dbeff6fb.png)
 
+### The terminal launched without any tabs or a close button! 
+
+If you have a window that looks like:
+
+![image](https://user-images.githubusercontent.com/5090005/154868043-1cc9e378-5d1d-4959-8ed5-ca2405088fd8.png)
+
+![image](https://user-images.githubusercontent.com/18356694/186474593-01a20bca-04b2-43dd-b84f-7d589d2eea40.png)
+
+The Terminal launched into "Focus Mode". Focus mode is a special mode where the tabs and caption button are removed, for less visual noise. We very rarely get 
+* To temporarily turn focus mode off (or on!), press <kbd>Ctrl+Shift+P</kbd> or choose "Command Palette" from the menu and then search for "focus".
+* <kbd>Ctrl+,</kbd> should open the settings UI, where you can change "Launch Mode".
+* You can edit the `settings.json` file manually to remove `"launchMode":"focus"`.
 
 ### How do changes to the console in this repo get to `conhost.exe` in the OS?
 
