@@ -1,7 +1,9 @@
 
 ## `script`
 
-TODO write this
+This ony really applies for WSL bugs. 
+
+Run `script`, and then reproduce the issue. It should produce a document named `typescript` that contains the raw output from the application that we're receiving in the Terminal. Share that `typescript` file with us.
 
 ## Capturing and sending dumps
 
