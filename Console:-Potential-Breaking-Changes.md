@@ -7,7 +7,6 @@
   - **First Insider Release**: NONE YET
   - **Servicing Candidate**: No
 - [#13626](https://github.com/microsoft/terminal/pull/13626) extends upon [#13321](https://github.com/microsoft/terminal/pull/13321) and now makes it impossible to store 2 column wide glyphs into just a single column. With this change in place, text will now always be stored and rendered consistently and such usage of conhost will simply result in the request being ignored or whitespace to be stored.
-  Due to the internal conhost architecture however, this now causes applications that used to "smuggle" data (see bullet point above) to overwrite the leading half of the glyph. In other words, `WriteConsoleOutputW` will now store the trailing half of wide glyphs in the console and ignore the leading half.
   - **Introduced In**: [#13626](https://github.com/microsoft/terminal/pull/13626)
   - **Ingested In**: NONE YET
   - **First Insider Release**: NONE YET
