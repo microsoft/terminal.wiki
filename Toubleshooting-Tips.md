@@ -33,3 +33,17 @@ For the more secure option: you can upload a `.dmp` to Feedback Hub, without mak
 Make sure to share the aka.ms link that Feedback Hub generates with the "Share" button - it's impossible to find without that. 
 
 Admittedly, I've never had anyone try the "manually attach to feedback hub" option yet, so idk if that'll actually work 😅 Pick your poison!
+
+## App Execution Alias issues
+
+
+From Start menu search, look for "App execution alias", which should take you to the Settings app:
+
+![image](https://user-images.githubusercontent.com/18356694/186685905-7dbe858e-a9a8-4c99-9c28-82ce118d6715.png)
+![image](https://user-images.githubusercontent.com/18356694/186686058-8ed70b09-814a-473e-ae1d-e2fbbb6c5d52.png)
+
+If that's enabled, then try running `where wt`. If that can't find it, then either the `wt` App Execution Alias isn't enabled, or your %PATH% is messed up. 
+
+First try toggling the App Execution Alias for WT off then in the Settings app. 
+
+If that doesn't work, then make sure `C:\Users\<your user>\AppData\Local\Microsoft\WindowsApps\` is on your PATH.
