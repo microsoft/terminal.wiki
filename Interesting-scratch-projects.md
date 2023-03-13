@@ -2,4 +2,6 @@ This doc serves as a quick link to some commits that have interesting scratch pr
 
 
 * A scratch project for loading images from `exe`s, `dll`s, and placing them into XAML images/icons
-  - `c0b4840`
+  - [`1dd6e993`](https://github.com/microsoft/terminal/commit/1dd6e993401042e318f43a4240804e731cde520e)
+* Narrator Buddy 
+  - [`455407`](https://github.com/microsoft/terminal/commit/455407ce00cbfccb5534a0e539bf7b30aacb6e53)
