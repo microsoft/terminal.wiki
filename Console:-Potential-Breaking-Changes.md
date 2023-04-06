@@ -16,3 +16,8 @@
   - **Ingested In**: NONE YET
   - **First Insider Release**: NONE YET
   - **Servicing Candidate**: No
+- [#15111](https://github.com/microsoft/terminal/pull/15111) fixed a bug where Conhost (v2) was ignoring the codepage set in `lnk` files, due to a backwards assignment (ahh, C, thank you). This will result in saved codepages being respected once again.
+  - **Introduced In**: [#15111](https://github.com/microsoft/terminal/pull/15111)
+  - **Ingested In**: NONE YET
+  - **First Insider Release**: NONE YET
+  - **Servicing Candidate**: No
