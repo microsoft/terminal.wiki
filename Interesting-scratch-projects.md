@@ -5,3 +5,6 @@ This doc serves as a quick link to some commits that have interesting scratch pr
   - [`1dd6e993`](https://github.com/microsoft/terminal/commit/1dd6e993401042e318f43a4240804e731cde520e)
 * Narrator Buddy 
   - [`455407`](https://github.com/microsoft/terminal/commit/455407ce00cbfccb5534a0e539bf7b30aacb6e53)
+* Focus logger
+  - Can be used to log the process in the foreground. For debugging #13388.
+  - [`8db8bd3ec`](https://github.com/microsoft/terminal/blob/8db8bd3ec3b1377a265ece8905d5f36b0013ccf1/src/tools/scratch/main.cpp)
