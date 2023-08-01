@@ -1,14 +1,14 @@
 
-## Capturing and sending dumps
+# Capturing and sending dumps
 
-### Capture with Task Manager
+## Capture with Task Manager
 
 When the Terminal is frozen like this, could you grab a dump with Task Manager and send it to us? 
 
 ![image](https://user-images.githubusercontent.com/18356694/135876584-e48514d6-26c0-49da-ae28-b8c5d66dc2a3.png)
 
 
-### Capture automatically
+## Capture automatically
 
 In Windows, you can configure Windows Error Reporting (WER) to generate a dump when an application crashes. 
 
@@ -34,7 +34,7 @@ If that works, then you should be able to automatically get a `.dmp` of the term
 
 _(thanks to [this post](https://www.meziantou.net/tip-automatically-create-a-crash-dump-file-on-error.htm))_
 
-### Share with the team
+## Share with the team
 
 This kinda depends how you're comfortable sharing. It might have PII in it, definitely including whatever output was in the Terminal at the time. There's a little tradeoff between "how easy it is to share" vs "how private I want to be"
 
@@ -48,7 +48,7 @@ Make sure to share the aka.ms link that Feedback Hub generates with the "Share" 
 
 Admittedly, I've never had anyone try the "manually attach to feedback hub" option yet, so idk if that'll actually work 😅 Pick your poison!
 
-## App Execution Alias issues
+# App Execution Alias issues
 
 
 From Start menu search, look for "App execution alias", which should take you to the Settings app:
@@ -62,7 +62,7 @@ First try toggling the App Execution Alias for WT off then in the Settings app.
 
 If that doesn't work, then make sure `C:\Users\<your user>\AppData\Local\Microsoft\WindowsApps\` is on your PATH.
 
-## Capturing a Debug ETL Trace
+# Capturing a Debug ETL Trace
 
 1. Download the [`Terminal.wprp` file from this repository](https://github.com/microsoft/terminal/blob/main/src/Terminal.wprp) somewhere on your PC. For example, let's put the file at `C:\path\to\Terminal.wprp`
 2. From an elevated commandline, run:
@@ -76,7 +76,7 @@ wpr -stop terminal-trace.etl
 ```
 5. Take the `terminal-trace.etl` file and send it to the person who requested that you follow this guide.
 
-## `script`
+# `script`
 
 This ony really applies for WSL bugs. 
 
