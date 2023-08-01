@@ -1,10 +1,4 @@
 
-## `script`
-
-This ony really applies for WSL bugs. 
-
-Run `script`, and then reproduce the issue. It should produce a document named `typescript` that contains the raw output from the application that we're receiving in the Terminal. Share that `typescript` file with us.
-
 ## Capturing and sending dumps
 
 ### Capture with Task Manager
@@ -27,15 +21,24 @@ In Windows, you can configure Windows Error Reporting (WER) to generate a dump w
 
 (For more info, see [this link](https://docs.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps)).
 
+Or, you could just run the following in PowerShell:
+
+```pwsh
+New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting" -Name "LocalDumps"
+New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpFolder" -Value "%LOCALAPPDATA%\CrashDumps" -PropertyType ExpandString
+New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpCount" -Value 10 -PropertyType DWord
+New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpType" -Value 2 -PropertyType DWord
+```
+
 If that works, then you should be able to automatically get a `.dmp` of the terminal when it crashes. Then, can you zip that dump up and send it to us, so we can investigate.
 
 _(thanks to [this post](https://www.meziantou.net/tip-automatically-create-a-crash-dump-file-on-error.htm))_
 
 ### Share with the team
 
-This kinda depends how you're comfortable sharing. It might have PII in it, definitely including whatever output was in the Terminal at the time. There's a little tradeoff between "how easy it is to share" bs "how private I want to be"
+This kinda depends how you're comfortable sharing. It might have PII in it, definitely including whatever output was in the Terminal at the time. There's a little tradeoff between "how easy it is to share" vs "how private I want to be"
 
-You can email it to me (my email address is in my profile), with the usual caveats of security that accompany email. If you're cool with that, ping me here when you send it. A OneDrive (or similar) link would also work about the same.
+You can email it to @zadjii-msft (email address is in his profile), with the usual caveats of security that accompany email. If you're cool with that, ping him in the thread when you send it. A OneDrive (or similar) link would also work about the same.
 
 For the more secure option: you can upload a `.dmp` to Feedback Hub, without making FH try to take the dump itself. If you just drag/drop the dmp to the "Attached" section of FH, it _should_ upload it. 
 
@@ -72,3 +75,9 @@ wpr -start C:\path\to\Terminal.wprp!Terminal.Verbose
 wpr -stop terminal-trace.etl
 ```
 5. Take the `terminal-trace.etl` file and send it to the person who requested that you follow this guide.
+
+## `script`
+
+This ony really applies for WSL bugs. 
+
+Run `script`, and then reproduce the issue. It should produce a document named `typescript` that contains the raw output from the application that we're receiving in the Terminal. Share that `typescript` file with us.
