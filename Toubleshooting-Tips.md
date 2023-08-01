@@ -16,9 +16,20 @@ When the Terminal is frozen like this, could you grab a dump with Task Manager a
 
 ### Capture automatically
 
-Following the steps in [this post](https://www.meziantou.net/tip-automatically-create-a-crash-dump-file-on-error.htm) to set up automatic crash dumps? (For more info, see [this link](https://docs.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps)).
+In Windows, you can configure Windows Error Reporting (WER) to generate a dump when an application crashes. 
+
+1. Open `regedit.exe`
+1. Open the key `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps`
+1. Set the value `DumpFolder` (`REG_EXPAND_SZ`) to the directory you want the dump to be created
+1. **IMPORTANT**: set `DumpType` (DWORD) to `2`. We might not get all the relevant info without full dumps. 
+1. Optionally, you can prevent WER to keep lots of crash dumps by setting `DumpCount` (DWORD) to a low number
+
+
+(For more info, see [this link](https://docs.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps)).
+
 If that works, then you should be able to automatically get a `.dmp` of the terminal when it crashes. Then, can you zip that dump up and send it to us, so we can investigate.
 
+_(thanks to [this post](https://www.meziantou.net/tip-automatically-create-a-crash-dump-file-on-error.htm))_
 
 ### Share with the team
 
