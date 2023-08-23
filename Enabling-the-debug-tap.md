@@ -1,1 +1,0 @@
-Moved to https://github.com/microsoft/terminal/wiki/Toubleshooting-Tips#enabling-the-debug-tap
