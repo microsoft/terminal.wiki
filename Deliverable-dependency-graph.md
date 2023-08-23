@@ -38,6 +38,8 @@ graph TD
     click i4587a "https://github.com/microsoft/terminal/issues/4587"
     i4587b[Drag pane to make a pane<br>#4587]
     click i4587b "https://github.com/microsoft/terminal/issues/4587"
+    i9229[Drag from new tab menu to make a pane<br>#9229]
+    click i9229 "https://github.com/microsoft/terminal/issues/9229"
     
     T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]
     T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]
@@ -65,6 +67,7 @@ graph TD
 
     subgraph Panes
     i4587a --> i4587b
+    i9229 --- i4587a 
     i997 --> i4717 
     i4717 --> i4587b
     i997 --> EX_3
