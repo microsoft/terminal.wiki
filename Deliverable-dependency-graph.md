@@ -45,6 +45,17 @@ graph TD
     i8573[Move cursor with mouse<br>#8573]
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
 
+
+    i1503[Emoji Input<br>#1503]
+    click i1503 "https://github.com/microsoft/terminal/issues/1503"
+    i1472[Surrogate Pair output<br>#1472]
+    click i1472 "https://github.com/microsoft/terminal/issues/1472"
+    i190[Emoji Support<br>#190]
+    click i190 "https://github.com/microsoft/terminal/issues/190"
+    i2664[Font Fallback<br> per-glyph #2664]
+    click i2664 "https://github.com/microsoft/terminal/issues/2664"
+
+
     subgraph Extensions
     EX_1 --> EX_3
     EX_1 --> EX_2
@@ -83,4 +94,8 @@ graph TD
     C_1 --> i1553
     i3337 --> i1553
 
+
+    i1503 --> i190
+    i1472 --> i190
+    i2664 --- i190 
 ```
