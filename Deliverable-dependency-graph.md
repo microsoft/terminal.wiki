@@ -40,6 +40,8 @@ graph TD
     click i4587b "https://github.com/microsoft/terminal/issues/4587"
     i9229[Drag from new tab menu to make a pane<br>#9229]
     click i9229 "https://github.com/microsoft/terminal/issues/9229"
+    i3586[Prompt for profile when opening<br>tab/pane#3586]
+    click i3586 "https://github.com/microsoft/terminal/issues/3586"
     
     T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]
     T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]
@@ -80,6 +82,7 @@ graph TD
     i4717 --> i4587b
     i997 --> EX_3
     end
+    i997 ---> i3586
     
     T_1 --> i3121
     T_1 ---> i6632
