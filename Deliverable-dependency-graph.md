@@ -56,12 +56,20 @@ graph TD
     click i190 "https://github.com/microsoft/terminal/issues/190"
     i2664[Font Fallback<br> per-glyph #2664]
     click i2664 "https://github.com/microsoft/terminal/issues/2664"
+    i8224[reg-based<br> fragments #8224]
+    click i8224 "https://github.com/microsoft/terminal/issues/8224"
+    i10359[package-relative imgs<br> for fragments #10359]
+    click i10359 "https://github.com/microsoft/terminal/issues/10359"
+    i14143[Block web resources<br> #14143]
+    click i14143 "https://github.com/microsoft/terminal/issues/14143"
 
 
     subgraph Extensions
     EX_1 --> EX_3
     EX_1 --> EX_2
     EX_1 --> Z(other extensions...)
+
+    i8224 --- i10359 --> i14143
     end
     
 
