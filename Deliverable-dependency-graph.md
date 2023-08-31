@@ -65,6 +65,14 @@ graph TD
     i14143[Block web resources<br> #14143]
     click i14143 "https://github.com/microsoft/terminal/issues/14143"
 
+    i15858[Use libICU for search<br>#15858]
+    click i15858 "https://github.com/microsoft/terminal/pull/15858"
+    i6386[Regex search<br>#6386]
+    click i6386 "https://github.com/microsoft/terminal/pull/6386"
+    i5314[Fuzzy search<br>#5314]
+    click i5314 "https://github.com/microsoft/terminal/pull/5314"
+    i3920[Search across all tabs]
+    click i3920 "https://github.com/microsoft/terminal/pull/3920"
 
     subgraph Extensions
     EX_1 --> EX_3
@@ -112,4 +120,9 @@ graph TD
     i1503 --> i190
     i1472 --> i190
     i2664 --- i190 
+
+    i15858 ---> i3920
+    i997 -----> i3920
+    i15858 --> i6386
+    i15858 --> i5314
 ```
