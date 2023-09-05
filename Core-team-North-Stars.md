@@ -25,6 +25,12 @@ _in no order_
 
 ## Leonard [@lhecker]
 ## Carlos [@carlos-zamora]
+
+_in no order_
+
+* Accessibility Insights in CI
+* [General Accessibility Improvements]
+
 ## Pankaj [@PankajBhojwani]
 
 [@DHowett]: https://github.com/DHowett
@@ -39,3 +45,4 @@ _in no order_
 
 [Walkthroughs]: https://aka.ms/terminal-walkthroughs
 [feature dependency graph]: https://github.com/microsoft/terminal/wiki/Deliverable-dependency-graph
+[General Accessibility Improvements]: https://github.com/microsoft/terminal/blob/main/doc/terminal-a11y-2023.md?plain=1
