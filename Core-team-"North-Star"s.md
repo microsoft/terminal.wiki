@@ -2,8 +2,8 @@ Below are some "north star" goals that individual members of the team have their
 
 _each section to be maintained by the individual team members themselves_
 
-### Dustin [@DHowett]
-### Mike [@zadjii-msft]
+## Dustin [@DHowett]
+## Mike [@zadjii-msft]
 
 _in no order_
 
@@ -23,9 +23,9 @@ _in no order_
 * Updating our [feature dependency graph]. 
 
 
-### Leonard [@lhecker]
-### Carlos [@carlos-zamora]
-### Pankaj [@PankajBhojwani]
+## Leonard [@lhecker]
+## Carlos [@carlos-zamora]
+## Pankaj [@PankajBhojwani]
 
 [@DHowett]: https://github.com/DHowett
 [@zadjii-msft]: https://github.com/zadjii-msft
