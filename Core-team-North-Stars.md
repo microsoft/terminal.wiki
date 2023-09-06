@@ -22,8 +22,23 @@ _in no order_
 * Writing [Walkthroughs]
 * Updating our [feature dependency graph]. 
 
-
 ## Leonard [@lhecker]
+
+* Unicode support and Internationalization
+  * Implement full UTF-8/16 support for every API function and functionality in the console subsystem
+    (stdin, stdout, clipboard, selection, IME, Console/VT impl., etc.; not `CHAR_INFO` based APIs - they can't support this.)
+  * Add grapheme cluster support on par with other modern terminals (#190)
+* Implementing VT passthrough mode (#1173)
+  * Rewriting ConPTY as a direct translation of console API calls without the need to "render" a buffer
+* Shipping AtlasEngine as a modern renderer for inbox conhost
+* Rewriting all rendering code in a more stateless / data-oriented design
+* OpenConsole and Windows Terminal parity
+  * Finding a way to solve the ConPTY desync issue on resize, etc. (#14448, https://github.com/microsoft/terminal/issues/10848#issuecomment-1678949822)
+  * Finding a way to make the text throughput and latency identical
+  * Reducing the number of processes created during handoff (currently 3: conhost, OpenConsole, WT)
+* Modernizing terminals interactivity with images and more (#448, #5746)
+* ( ͡° ͜ʖ├┬┴┬┴conhost.lib┬┴┬┴┤ ͜ʖ ͡°)
+
 ## Carlos [@carlos-zamora]
 
 _in no order_
