@@ -70,9 +70,11 @@ graph TD
     i6386[Regex search<br>#6386]
     click i6386 "https://github.com/microsoft/terminal/pull/6386"
     i5314[Fuzzy search<br>#5314]
-    click i5314 "https://github.com/microsoft/terminal/pull/5314"
+    click i5314 "https://github.com/microsoft/terminal/issues/5314"
     i3920[Search across all tabs]
-    click i3920 "https://github.com/microsoft/terminal/pull/3920"
+    click i3920 "https://github.com/microsoft/terminal/issues/3920"
+
+    
 
     subgraph Extensions
     EX_1 --> EX_3
@@ -125,4 +127,20 @@ graph TD
     i997 -----> i3920
     i15858 --> i6386
     i15858 --> i5314
+
+
+    subgraph activity indicator
+    i7955[notify on inactive output<br>#7955]
+    click i7955 "https://github.com/microsoft/terminal/issues/7955"
+    i6372[notify on prompt<br>#6372]
+    click i6372 "https://github.com/microsoft/terminal/issues/6372"
+    i1620[tab busy indicator<br>#1620]
+    click i1620 "https://github.com/microsoft/terminal/issues/1620"
+    i8449[auto-progress detection<br>#1620]
+    click i8449 "https://github.com/microsoft/terminal/issues/8449"
+    
+    i6372 --- i7955
+    i1620 --- i8449
+    end
+    G --> i6372
 ```
