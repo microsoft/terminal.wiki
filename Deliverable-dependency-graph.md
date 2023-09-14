@@ -49,7 +49,6 @@ graph TD
     i8573[Move cursor with mouse<br>#8573]
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
 
-
     i1503[Emoji Input<br>#1503]
     click i1503 "https://github.com/microsoft/terminal/issues/1503"
     i1472[Surrogate Pair output<br>#1472]
@@ -71,18 +70,9 @@ graph TD
     click i6386 "https://github.com/microsoft/terminal/pull/6386"
     i5314[Fuzzy search<br>#5314]
     click i5314 "https://github.com/microsoft/terminal/issues/5314"
-    i3920[Search across all tabs]
+    i3920[Search across all tabs<br>#3920]
     click i3920 "https://github.com/microsoft/terminal/issues/3920"
 
-    
-
-    subgraph Extensions
-    EX_1 --> EX_3
-    EX_1 --> EX_2
-    EX_1 --> Z(other extensions...)
-
-    i8224 --- i10359 --> i14143
-    end
     
 
     subgraph Panes
@@ -90,13 +80,27 @@ graph TD
     i9229 --- i4587a 
     i997 --> i4717 
     i4717 --> i4587b
-    i997 --> EX_3
-    end
     i997 ---> i3586
+    end
     
     T_1 --> i3121
     T_1 ---> i6632
 
+
+    i15858 ---> i3920
+    i997 -----> i3920
+    i15858 --> i6386
+    i15858 --> i5314
+
+    subgraph Extensions
+    EX_1 --> EX_3
+    EX_1 --> EX_2
+    EX_1 --> Z(other extensions...)
+    i997 --> EX_3
+
+    i8224 --- i10359 --> i14143
+    end
+    
     subgraph Tasks
     T_1 --> T_2
     T_2 --> EX_4
@@ -118,16 +122,9 @@ graph TD
     C_1 --> i1553
     i3337 --> i1553
 
-
     i1503 --> i190
     i1472 --> i190
     i2664 --- i190 
-
-    i15858 ---> i3920
-    i997 -----> i3920
-    i15858 --> i6386
-    i15858 --> i5314
-
 
     subgraph activity indicator
     i7955[notify on inactive output<br>#7955]
