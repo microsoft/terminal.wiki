@@ -13,9 +13,9 @@ graph TD
     EX_2[Connection<br>Extensions] 
     EX_3[UI<br>Extensions] 
     EX_4[Fragment Tasks] 
-    G[Shell integration] 
+    shell_int[Shell integration] 
     
-    C_1[Global actions]
+    global_actions[Global actions]
     C_2[actions in<br>dropdown]
 
     i3337[Right click<br>context menu #3337]
@@ -28,7 +28,6 @@ graph TD
     click i1553 "https://github.com/microsoft/terminal/issues/1553"
     i6632["#quot;Buffer Suggestions#quot;"<br>from buffer contents<br>#6632]
     click i6632 "https://github.com/microsoft/terminal/issues/6632"
-
 
     i997[Non-terminal panes<br>#997]
     click i997 "https://github.com/microsoft/terminal/issues/997"
@@ -72,6 +71,8 @@ graph TD
     click i5314 "https://github.com/microsoft/terminal/issues/5314"
     i3920[Search across all tabs<br>#3920]
     click i3920 "https://github.com/microsoft/terminal/issues/3920"
+    i7561[highlight all matches<br>#7561]
+    click i7561 "https://github.com/microsoft/terminal/issues/7561"
 
     
     inactive[detect when a<br>control is hidden]
@@ -92,11 +93,14 @@ graph TD
     T_1 --> i3121
     T_1 ---> i6632
 
+    global_actions --> i5790
 
     i15858 ---> i3920
     i997 -----> i3920
     i15858 --> i6386
     i15858 --> i5314
+    i15858 --> i7561
+    
 
     subgraph Extensions <br> #4000
     EX_1 --> EX_3
@@ -112,19 +116,16 @@ graph TD
     T_2 --> EX_4
     end
     
-    C_1 --> EX_4
+    global_actions --> EX_4
 
-    %% A --> G
-    G --> T_1
-    C_1 --> EX_1
+    shell_int --> T_1
+    global_actions --> EX_1
 
-    EX_4 --> i5790 
     EX_4 --> i2205
+    
 
-    %% C_1 --> i5790
-    %% C_1 --> i2205
-    C_1 --> C_2
-    C_1 --> i1553
+    global_actions --> C_2
+    global_actions --> i1553
     i3337 --> i1553
 
     i1503 --> i190
@@ -149,8 +150,8 @@ graph TD
     i6372 --- i7955
     i1620 --- i8449
     end
-    G --> i6372
-    G --> i8573
+    shell_int --> i6372
+    shell_int --> i8573
 
     inactive --> i7955
 ```
