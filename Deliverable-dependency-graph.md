@@ -74,8 +74,14 @@ graph TD
     click i3920 "https://github.com/microsoft/terminal/issues/3920"
 
     
+    inactive[detect when a<br>control is hidden]
+    i1989[Stop rendering when inactive<br>#1989]
+    click i1989 "https://github.com/microsoft/terminal/issues/1989"
+    i5318[Stop blinking after 5s<br>#5318]
+    click i5318 "https://github.com/microsoft/terminal/issues/5318"
 
-    subgraph Panes
+
+    subgraph Panes <br> #1000
     i4587a --> i4587b
     i9229 --- i4587a 
     i997 --> i4717 
@@ -92,7 +98,7 @@ graph TD
     i15858 --> i6386
     i15858 --> i5314
 
-    subgraph Extensions
+    subgraph Extensions <br> #4000
     EX_1 --> EX_3
     EX_1 --> EX_2
     EX_1 --> Z(other extensions...)
@@ -111,7 +117,6 @@ graph TD
     %% A --> G
     G --> T_1
     C_1 --> EX_1
-    G --> i8573
 
     EX_4 --> i5790 
     EX_4 --> i2205
@@ -125,6 +130,11 @@ graph TD
     i1503 --> i190
     i1472 --> i190
     i2664 --- i190 
+
+    subgraph battery saver <br> #9600
+    i5318
+    inactive --> i1989
+    end
 
     subgraph activity indicator
     i7955[notify on inactive output<br>#7955]
@@ -140,4 +150,7 @@ graph TD
     i1620 --- i8449
     end
     G --> i6372
+    G --> i8573
+
+    inactive --> i7955
 ```
