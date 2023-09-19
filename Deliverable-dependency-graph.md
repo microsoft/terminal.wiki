@@ -4,6 +4,8 @@ An attempt to codify the way we're thinking about how different features are dep
 
 This'll probably be updated as we go. Anytime we think "ah well to do X we'll need Y first", then we should loop back on this page. 
 
+(Note to editors: Right now this is broken into two graphs. The first is much more inter-linked and fragile. The second is for subtrees that don't really re-connect to other bits in the first)
+
 ```mermaid
 graph TD
     i3121["#quot;Shell Suggestions#quot;"<br>#3121] 
@@ -48,14 +50,6 @@ graph TD
     i8573[Move cursor with mouse<br>#8573]
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
 
-    i1503[Emoji Input<br>#1503]
-    click i1503 "https://github.com/microsoft/terminal/issues/1503"
-    i1472[Surrogate Pair output<br>#1472]
-    click i1472 "https://github.com/microsoft/terminal/issues/1472"
-    i190[Emoji Support<br>#190]
-    click i190 "https://github.com/microsoft/terminal/issues/190"
-    i2664[Font Fallback<br> per-glyph #2664]
-    click i2664 "https://github.com/microsoft/terminal/issues/2664"
     i8224[reg-based<br> fragments #8224]
     click i8224 "https://github.com/microsoft/terminal/issues/8224"
     i10359[package-relative imgs<br> for fragments #10359]
@@ -80,6 +74,8 @@ graph TD
     click i1989 "https://github.com/microsoft/terminal/issues/1989"
     i5318[Stop blinking after 5s<br>#5318]
     click i5318 "https://github.com/microsoft/terminal/issues/5318"
+
+
 
 
     subgraph Panes <br> #1000
@@ -111,6 +107,7 @@ graph TD
     i8224 --- i10359 --> i14143
     end
     
+
     subgraph Tasks
     T_1 --> T_2
     T_2 --> EX_4
@@ -128,14 +125,11 @@ graph TD
     global_actions --> i1553
     i3337 --> i1553
 
-    i1503 --> i190
-    i1472 --> i190
-    i2664 --- i190 
-
     subgraph battery saver <br> #9600
     i5318
     inactive --> i1989
     end
+
 
     subgraph activity indicator
     i7955[notify on inactive output<br>#7955]
@@ -154,4 +148,41 @@ graph TD
     shell_int --> i8573
 
     inactive --> i7955
+
+    
+```
+
+
+```mermaid
+graph TD
+
+    subgraph headless
+    i14944[run without any windows<br>#14944]
+    click i14944 "https://github.com/microsoft/terminal/issues/14944"
+    i7374[Start the terminal minimized<br>#7374]
+    click i7374 "https://github.com/microsoft/terminal/issues/7374"
+    i9996[Start the terminal headless<br>#9996]
+    click i9996 "https://github.com/microsoft/terminal/issues/9996"
+    i13630[Start on login headless<br>#13630]
+    click i13630 "https://github.com/microsoft/terminal/issues/13630"
+
+    
+    i14944 --> i9996
+    i9996 --> i13630
+    i9996 --- i7374
+    end
+
+
+    i1503[Emoji Input<br>#1503]
+    click i1503 "https://github.com/microsoft/terminal/issues/1503"
+    i1472[Surrogate Pair output<br>#1472]
+    click i1472 "https://github.com/microsoft/terminal/issues/1472"
+    i190[Emoji Support<br>#190]
+    click i190 "https://github.com/microsoft/terminal/issues/190"
+    i2664[Font Fallback<br> per-glyph #2664]
+    click i2664 "https://github.com/microsoft/terminal/issues/2664"
+    i1503 --> i190
+    i1472 --> i190
+    i2664 --- i190 
+
 ```
