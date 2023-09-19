@@ -8,19 +8,25 @@ This'll probably be updated as we go. Anytime we think "ah well to do X we'll ne
 
 ```mermaid
 graph TD
-    i3121["#quot;Shell Suggestions#quot;"<br>#3121] 
+
+    classDef progress stroke:#ff0
+    classDef done stroke:#0f0
+    classDef experimental stroke:#0ff
+    classDef blocked stroke:#f00
+
+    i3121["#quot;Shell Suggestions#quot;"<br>#3121]:::experimental
     click i3121 "https://github.com/microsoft/terminal/issues/3121"
 
     EX_1[Basic extension model] 
     EX_2[Connection<br>Extensions] 
     EX_3[UI<br>Extensions] 
     EX_4[Fragment Tasks] 
-    shell_int[Shell integration] 
+    shell_int[Shell integration]:::experimental
     
     global_actions[Global actions]
     C_2[actions in<br>dropdown]
 
-    i3337[Right click<br>context menu #3337]
+    i3337[Right click<br>context menu #3337]:::experimental
     click i3337 "https://github.com/microsoft/terminal/issues/3337"
     i5790[profile-specific<br>keybindings #5790]
     click i5790 "https://github.com/microsoft/terminal/issues/5790"
@@ -31,7 +37,7 @@ graph TD
     i6632["#quot;Buffer Suggestions#quot;"<br>from buffer contents<br>#6632]
     click i6632 "https://github.com/microsoft/terminal/issues/6632"
 
-    i997[Non-terminal panes<br>#997]
+    i997[Non-terminal panes<br>#997]:::progress
     click i997 "https://github.com/microsoft/terminal/issues/997"
     i4717[Pane Titlebars<br>#4717]
     click i4717 "https://github.com/microsoft/terminal/issues/4717"
@@ -44,10 +50,10 @@ graph TD
     i3586[Prompt for profile when opening<br>tab/pane#3586]
     click i3586 "https://github.com/microsoft/terminal/issues/3586"
     
-    T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]
-    T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]
+    T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]:::done
+    T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]:::done
     
-    i8573[Move cursor with mouse<br>#8573]
+    i8573[Move cursor with mouse<br>#8573]:::experimental
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
 
     i8224[reg-based<br> fragments #8224]
@@ -57,7 +63,7 @@ graph TD
     i14143[Block web resources<br> #14143]
     click i14143 "https://github.com/microsoft/terminal/issues/14143"
 
-    i15858[Use libICU for search<br>#15858]
+    i15858[Use libICU for search<br>#15858]:::done
     click i15858 "https://github.com/microsoft/terminal/pull/15858"
     i6386[Regex search<br>#6386]
     click i6386 "https://github.com/microsoft/terminal/pull/6386"
@@ -80,7 +86,7 @@ graph TD
 
     subgraph Panes <br> #1000
     i4587a --> i4587b
-    i9229 --- i4587a 
+    i9229 -.- i4587a 
     i997 --> i4717 
     i4717 --> i4587b
     i997 ---> i3586
@@ -104,7 +110,7 @@ graph TD
     EX_1 --> Z(other extensions...)
     i997 --> EX_3
 
-    i8224 --- i10359 --> i14143
+    i8224 -.- i10359 --> i14143
     end
     
 
@@ -141,13 +147,15 @@ graph TD
     i8449[auto-progress detection<br>#1620]
     click i8449 "https://github.com/microsoft/terminal/issues/8449"
     
-    i6372 --- i7955
-    i1620 --- i8449
+    i6372 -.- i7955
+    i1620 -.- i8449
     end
     shell_int --> i6372
     shell_int --> i8573
 
     inactive --> i7955
+
+    
 
     
 ```
@@ -156,10 +164,15 @@ graph TD
 ```mermaid
 graph TD
 
+    classDef progress stroke:#ff0
+    classDef done stroke:#0f0
+    classDef experimental stroke:#0ff
+    classDef blocked stroke:#f00
+
     subgraph headless
-    i14944[run without any windows<br>#14944]
+    i14944[run without any windows<br>#14944]:::done 
     click i14944 "https://github.com/microsoft/terminal/issues/14944"
-    i7374[Start the terminal minimized<br>#7374]
+    i7374[Start the terminal minimized<br>#7374]:::done 
     click i7374 "https://github.com/microsoft/terminal/issues/7374"
     i9996[Start the terminal headless<br>#9996]
     click i9996 "https://github.com/microsoft/terminal/issues/9996"
@@ -169,7 +182,7 @@ graph TD
     
     i14944 --> i9996
     i9996 --> i13630
-    i9996 --- i7374
+    i7374 -.- i9996
     end
 
 
@@ -183,6 +196,20 @@ graph TD
     click i2664 "https://github.com/microsoft/terminal/issues/2664"
     i1503 --> i190
     i1472 --> i190
-    i2664 --- i190 
+    i2664 -.- i190 
 
+```
+
+```mermaid
+graph TD
+
+    classDef progress stroke:#ff0
+    classDef done stroke:#0f0
+    classDef experimental stroke:#0ff
+    classDef blocked stroke:#f00
+
+    progress[In Progress]:::progress 
+    experimental[Completed in an experimental form]:::experimental
+    done[Done]:::done 
+    blocked[Blocked]:::blocked 
 ```
