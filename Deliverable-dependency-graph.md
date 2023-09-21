@@ -6,8 +6,7 @@ This'll probably be updated as we go. Anytime we think "ah well to do X we'll ne
 
 (Note to editors: Right now this is broken into two graphs. The first is much more inter-linked and fragile. The second is for subtrees that don't really re-connect to other bits in the first)
 
-```mermaid
-graph TD
+```mermaidgraph TD
 
     classDef progress stroke:#ff0
     classDef done stroke:#0f0
@@ -50,8 +49,12 @@ graph TD
     i3586[Prompt for profile when opening<br>tab/pane#3586]
     click i3586 "https://github.com/microsoft/terminal/issues/3586"
     
+    i16005[a11y pane<br>#16005]
+    click i16005 "https://github.com/microsoft/terminal/issues/16005"
+    
     T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]:::done
     T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]:::done
+    T_3[Recent commands<br>pane]
     
     i8573[Move cursor with mouse<br>#8573]:::experimental
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
@@ -83,13 +86,14 @@ graph TD
 
 
 
-
-    subgraph Panes <br> #1000
+    subgraph s1000[Panes <br> #1000]
     i4587a --> i4587b
     i9229 -.- i4587a 
     i997 --> i4717 
     i4717 --> i4587b
     i997 ---> i3586
+    i997 --> i16005
+    i997 --> T_3
     end
     
     T_1 --> i3121
@@ -104,7 +108,7 @@ graph TD
     i15858 --> i7561
     
 
-    subgraph Extensions <br> #4000
+    subgraph s4000[Extensions <br> #4000]
     EX_1 --> EX_3
     EX_1 --> EX_2
     EX_1 --> Z(other extensions...)
@@ -131,7 +135,7 @@ graph TD
     global_actions --> i1553
     i3337 --> i1553
 
-    subgraph battery saver <br> #9600
+    subgraph s9600[battery saver <br> #9600]
     i5318
     inactive --> i1989
     end
