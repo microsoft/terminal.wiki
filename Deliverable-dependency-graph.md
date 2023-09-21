@@ -127,6 +127,9 @@ graph TD
     global_actions --> EX_4
 
     shell_int --> T_1
+    shell_int --> t_4[command separators]
+    shell_int --> t_5[gutter icons]
+    shell_int --> i8573
     global_actions --> EX_1
 
     EX_4 --> i2205
@@ -156,7 +159,6 @@ graph TD
     i1620 -.- i8449
     end
     shell_int --> i6372
-    shell_int --> i8573
 
     inactive --> i7955
 
