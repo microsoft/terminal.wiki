@@ -6,7 +6,8 @@ This'll probably be updated as we go. Anytime we think "ah well to do X we'll ne
 
 (Note to editors: Right now this is broken into two graphs. The first is much more inter-linked and fragile. The second is for subtrees that don't really re-connect to other bits in the first)
 
-```mermaidgraph TD
+```mermaid
+graph TD
 
     classDef progress stroke:#ff0
     classDef done stroke:#0f0
