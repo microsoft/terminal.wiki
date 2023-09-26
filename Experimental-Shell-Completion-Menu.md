@@ -56,3 +56,5 @@ else {
 (the `\u001b[24~b` in the keybinding above is the sequence corresponding to <kbd>F12</kbd>,<kbd>b</kbd> that the above PowerShell profile is looking for)
 
 Currently, this is only supported for PowerShell.
+
+Over the coming months, we'll iterate on the design of this protocol more, to create something more broadly suitable for other shells and applications. To follow updates, head on over to [#3121](https://github.com/microsoft/terminal/issues/3121).
