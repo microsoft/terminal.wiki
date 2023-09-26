@@ -8,7 +8,7 @@ To enable this feature in the Terminal, set the `experimental.enableShellComplet
 
 ```json
 {
-    "experimental.enableShellCompletion": true,
+    "experimental.enableShellCompletionMenu": true,
     "actions": [
         { "command": { "action": "sendInput", "input": "\u001b[24~b" }, "keys": "ctrl+space", "name": "Trigger shell completions" }
     ]
