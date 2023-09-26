@@ -101,3 +101,19 @@ That's a simple python script to try and decode debug tap output to something hu
 This ony really applies for WSL bugs. 
 
 Run `script`, and then reproduce the issue. It should produce a document named `typescript` that contains the raw output from the application that we're receiving in the Terminal. Share that `typescript` file with us.
+
+
+# DirectX Debugging
+
+This should break into the debugger when there's a DX error
+
+```cmd
+d3dconfig apps --add WindowsTerminal.exe
+d3dconfig debug-layer debug-layer-mode=force-on
+d3dconfig message-break allow-debug-breaks=true
+```
+
+Then to reset:
+```cmd
+d3dconfig --reset
+```
