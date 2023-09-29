@@ -176,23 +176,6 @@ graph TD
     classDef experimental stroke:#0ff
     classDef blocked stroke:#f00
 
-    subgraph headless
-    i14944[run without any windows<br>#14944]:::done 
-    click i14944 "https://github.com/microsoft/terminal/issues/14944"
-    i7374[Start the terminal minimized<br>#7374]:::done 
-    click i7374 "https://github.com/microsoft/terminal/issues/7374"
-    i9996[Start the terminal headless<br>#9996]
-    click i9996 "https://github.com/microsoft/terminal/issues/9996"
-    i13630[Start on login headless<br>#13630]
-    click i13630 "https://github.com/microsoft/terminal/issues/13630"
-
-    
-    i14944 --> i9996
-    i9996 --> i13630
-    i7374 -.- i9996
-    end
-
-
     i1503[Emoji Input<br>#1503]
     click i1503 "https://github.com/microsoft/terminal/issues/1503"
     i1472[Surrogate Pair output<br>#1472]
@@ -205,6 +188,65 @@ graph TD
     i1472 --> i190
     i2664 -.- i190 
 
+    i15678_a[conhost --codepage]
+    i15678_b[per-profile codepage<br>#15678]
+    click i15678_b "https://github.com/microsoft/terminal/issues/15678"
+    i1802[default to utf-8<br>#1802]
+    click i1802 "https://github.com/microsoft/terminal/issues/1802"
+    i15678_a --> i15678_b --> i1802
+
+    subgraph brrrt[go brrrt]
+    direction LR
+    i12336[ConPty WriteFile's<br>on newlines #12336]
+    click i12336 "https://github.com/microsoft/terminal/issues/12336"
+    i262[Overlapped I/O<br>#262]
+    click i262 "https://github.com/microsoft/terminal/issues/262"
+    i5228[ScrollFrame optimizations<br>#5228]
+    click i5228 "https://github.com/microsoft/terminal/issues/5228"
+    i4003[perf test connection<br>#4003]
+    click i4003 "https://github.com/microsoft/terminal/issues/4003"
+
+
+    i15976[in-proc conpty<br>#15976]
+    click i15976 "https://github.com/microsoft/terminal/issues/15976"
+    i10639[GCSBIEx doesn't return the<br> real palette#10639]
+    click i10639 "https://github.com/microsoft/terminal/issues/10639"
+
+    i4129[slow rendering of<br>colored text #4129]:::done 
+    click i4129 "https://github.com/microsoft/terminal/issues/4129"
+    i10462[fastest terminal <br> on planet #10462]:::progress
+    click i10462 "https://github.com/microsoft/terminal/issues/411046229"
+
+    i15976 --> i10639
+    i4129 --> i10462
+    end
+
+    i10001[passthrough mode<br>#10001, #1173]
+    click i10001 "https://github.com/microsoft/terminal/issues/10001"
+    i448[sixel<br>#448]
+    click i448 "https://github.com/microsoft/terminal/issues/448"
+    i5746[other image<br>formats #5746]
+    click i5746 "https://github.com/microsoft/terminal/issues/5746"
+
+    %% Sixel notes
+    brrrt -.- i10001
+    i10001 --> i448
+    i448 --> i5746
+
+    subgraph headless
+    i14944[run without any windows<br>#14944]:::done 
+    click i14944 "https://github.com/microsoft/terminal/issues/14944"
+    i7374[Start the terminal minimized<br>#7374]:::done 
+    click i7374 "https://github.com/microsoft/terminal/issues/7374"
+    i9996[Start the terminal headless<br>#9996]
+    click i9996 "https://github.com/microsoft/terminal/issues/9996"
+    i13630[Start on login headless<br>#13630]
+    click i13630 "https://github.com/microsoft/terminal/issues/13630"
+    
+    i14944 --> i9996
+    i9996 --> i13630
+    i7374 -.- i9996
+    end
 ```
 
 ```mermaid
