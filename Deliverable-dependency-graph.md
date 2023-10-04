@@ -247,6 +247,36 @@ graph TD
     i9996 --> i13630
     i7374 -.- i9996
     end
+
+    
+    subgraph summon
+    i13276[summon subcommand<br>#13276]
+    click i13276 "https://github.com/microsoft/terminal/issues/13276"
+    i12135[summon and switch<br>to profile#12135]
+    click i12135 "https://github.com/microsoft/terminal/issues/12135"
+    i10279[summon and switch<br>to tab#10279] 
+    click i10279 "https://github.com/microsoft/terminal/issues/10279"
+    i12846[summon then actions<br>#12846]
+    click i12846 "https://github.com/microsoft/terminal/issues/12846"
+    
+    i13276 --> i12135
+    i10279 -. these are possibly the same .- i12846
+    end
+
+    subgraph quake
+    i9992[per-window settings<br>#9992]:::progress
+    click i9992 "https://github.com/microsoft/terminal/issues/9992"
+    i11162[set quake window<br>height #11162]
+    click i11162 "https://github.com/microsoft/terminal/issues/11162"
+    i11174[set quake window<br>width #11174]
+    click i11174 "https://github.com/microsoft/terminal/issues/11174"
+    i8888_dock[dock to other<br>sides]
+    click i8888_dock "https://github.com/microsoft/terminal/issues/8888"
+    
+    i9992 --> i11162 & i11174 & i8888_dock
+    end
+
+    headless -.- summon & quake
 ```
 
 ```mermaid
