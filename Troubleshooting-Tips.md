@@ -18,19 +18,25 @@ In Windows, you can configure Windows Error Reporting (WER) to generate a dump w
 1. **IMPORTANT**: set `DumpType` (DWORD) to `2`. We might not get all the relevant info without full dumps. 
 1. Optionally, you can prevent WER to keep lots of crash dumps by setting `DumpCount` (DWORD) to a low number
 
-
 (For more info, see [this link](https://docs.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps)).
 
 Or, you could just run the following in PowerShell:
 
 ```pwsh
-New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting" -Name "LocalDumps"
+New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting" -Name "LocalDumps" -Force
 New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpFolder" -Value "%LOCALAPPDATA%\CrashDumps" -PropertyType ExpandString
 New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpCount" -Value 10 -PropertyType DWord
 New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpType" -Value 2 -PropertyType DWord
 ```
 
-If that works, then you should be able to automatically get a `.dmp` of the terminal when it crashes. Then, can you zip that dump up and send it to us, so we can investigate.
+This should get you a `.dmp` of the terminal whenever it crashes. You can zip the dump(s) up and send it to us, so we can investigate.
+
+Once you're done you can delete the 3 values again:
+```pwsh
+Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpFolder"
+Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpCount"
+Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps" -Name "DumpType"
+```
 
 _(thanks to [this post](https://www.meziantou.net/tip-automatically-create-a-crash-dump-file-on-error.htm))_
 
