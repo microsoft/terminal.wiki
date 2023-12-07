@@ -56,7 +56,6 @@ Admittedly, I've never had anyone try the "manually attach to feedback hub" opti
 
 # App Execution Alias issues
 
-
 From Start menu search, look for "App execution alias", which should take you to the Settings app:
 
 ![image](https://user-images.githubusercontent.com/18356694/186685905-7dbe858e-a9a8-4c99-9c28-82ce118d6715.png)
@@ -67,6 +66,18 @@ If that's enabled, then try running `where wt`. If that can't find it, then eith
 First try toggling the App Execution Alias for WT off then in the Settings app. 
 
 If that doesn't work, then make sure `C:\Users\<your user>\AppData\Local\Microsoft\WindowsApps\` is on your PATH.
+
+Still doesn't work? Run `reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\App Paths\wt.exe" /s` in a Command Prompt. The output should look like: 
+
+```
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\App Paths\wt.exe
+    (Default)    REG_SZ    C:\Program Files\WindowsApps\Microsoft.WindowsTerminalCanary_1.20.3391.0_x64__8wekyb3d8bbwe\wt.exe
+    Path    REG_SZ    C:\Program Files\WindowsApps\Microsoft.WindowsTerminalCanary_1.20.3391.0_x64__8wekyb3d8bbwe
+```
+
+(depending on version and branding). 
+
+If it doesn't, then something's _really_ messed up. 
 
 # Capturing a Debug ETL Trace
 
