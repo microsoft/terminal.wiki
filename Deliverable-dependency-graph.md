@@ -276,7 +276,25 @@ graph TD
     i9992 --> i11162 & i11174 & i8888_dock
     end
 
+    
+    subgraph hwnd_icons[Window Icons #4768]
+    i1871[tab icon as badge<br>#1871]:::progress
+    click i1871 "https://github.com/microsoft/terminal/issues/1871"
+    i14372[LNK icon as tab icon<br>#14372]
+    click i14372 "https://github.com/microsoft/terminal/issues/14372"
+    
+    i705[exe icon as<br>tab icon#705]:::progress
+    click i705 "https://github.com/microsoft/terminal/issues/705"
+    i7552[wt foo.exe<br>uses foo's icon#7552]
+    click i7552 "https://github.com/microsoft/terminal/issues/7552"
+    i705 --> i7552 & i14372
+    end
+    i8216[taskbar glom modes<br>#8216]:::progress
+    click i8216 "https://github.com/microsoft/terminal/issues/8216"
+
     headless -.- summon & quake
+
+    hwnd_icons -.- i8216
 ```
 
 ```mermaid
