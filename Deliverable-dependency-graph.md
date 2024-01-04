@@ -20,7 +20,7 @@ graph TD
     EX_1[Basic extension model] 
     EX_2[Connection<br>Extensions] 
     EX_3[UI<br>Extensions] 
-    EX_4[Fragment Tasks] 
+    EX_4[Fragment Tasks]:::progress
     shell_int[Shell integration]:::experimental
     
     global_actions[Global actions]
@@ -115,13 +115,24 @@ graph TD
     EX_1 --> Z(other extensions...)
     i997 --> EX_3
 
+    i16495[notebook<br>pane #16495]
+    click i16495 "https://github.com/microsoft/terminal/issues/16495"
+    EX_3 --> i16495
+
     i8224 -.- i10359 --> i14143
     end
     
 
     subgraph Tasks
     T_1 --> T_2
+
+    T_4[Local tasks <br>from CWD]
+    T_2 --> T_4
+    T_5[Save tasks <br>on commandline]:::progress
+    T_2 --> T_5
+
     T_2 --> EX_4
+
     end
     
     global_actions --> EX_4
@@ -164,6 +175,7 @@ graph TD
 
     
 
+    
     
 ```
 
