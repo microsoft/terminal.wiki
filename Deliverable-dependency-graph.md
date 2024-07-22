@@ -20,11 +20,11 @@ graph TD
     EX_1[Basic extension model] 
     EX_2[Connection<br>Extensions] 
     EX_3[UI<br>Extensions] 
-    EX_4[Fragment Tasks]:::progress
+    EX_4[Fragment Tasks]:::done
     shell_int[Shell integration]:::experimental
     
     global_actions[Global actions]
-    C_2[actions in<br>dropdown]
+    C_2[actions in<br>dropdown]:::done
 
     i3337[Right click<br>context menu #3337]:::experimental
     click i3337 "https://github.com/microsoft/terminal/issues/3337"
@@ -55,7 +55,7 @@ graph TD
     
     T_1["#quot;Recent commands#quot;"<br>The basic Tasks UI]:::done
     T_2["#quot;Tasks#quot;"<br>UI for sendInput actions]:::done
-    T_3[Recent commands<br>pane]
+    T_3[Snippets<br>pane]:::done
     
     i8573[Move cursor with mouse<br>#8573]:::experimental
     click i8573 "https://github.com/microsoft/terminal/issues/8573"
@@ -69,13 +69,13 @@ graph TD
 
     i15858[Use libICU for search<br>#15858]:::done
     click i15858 "https://github.com/microsoft/terminal/pull/15858"
-    i6386[Regex search<br>#6386]
+    i6386[Regex search<br>#6386]:::done
     click i6386 "https://github.com/microsoft/terminal/pull/6386"
     i5314[Fuzzy search<br>#5314]
     click i5314 "https://github.com/microsoft/terminal/issues/5314"
     i3920[Search across all tabs<br>#3920]
     click i3920 "https://github.com/microsoft/terminal/issues/3920"
-    i7561[highlight all matches<br>#7561]
+    i7561[highlight all matches<br>#7561]:::done
     click i7561 "https://github.com/microsoft/terminal/issues/7561"
 
     
@@ -123,12 +123,12 @@ graph TD
     end
     
 
-    subgraph Tasks
+    subgraph Snippets
     T_1 --> T_2
 
-    T_4[Local tasks <br>from CWD]
+    T_4[Local snippets <br>from CWD]:::done
     T_2 --> T_4
-    T_5[Save tasks <br>on commandline]:::progress
+    T_5[Save snippets <br>on commandline]:::done
     T_2 --> T_5
 
     T_2 --> EX_4
@@ -173,10 +173,6 @@ graph TD
 
     inactive --> i7955
 
-    
-
-    
-    
 ```
 
 
@@ -188,13 +184,13 @@ graph TD
     classDef experimental stroke:#0ff
     classDef blocked stroke:#f00
 
-    i1503[Emoji Input<br>#1503]
+    i1503[Emoji Input<br>#1503]:::done 
     click i1503 "https://github.com/microsoft/terminal/issues/1503"
-    i1472[Surrogate Pair output<br>#1472]
+    i1472[Surrogate Pair output<br>#1472]:::done 
     click i1472 "https://github.com/microsoft/terminal/issues/1472"
-    i190[Emoji Support<br>#190]
+    i190[Emoji Support<br>#190]:::done 
     click i190 "https://github.com/microsoft/terminal/issues/190"
-    i2664[Font Fallback<br> per-glyph #2664]
+    i2664[Font Fallback<br> per-glyph #2664]:::done 
     click i2664 "https://github.com/microsoft/terminal/issues/2664"
     i1503 --> i190
     i1472 --> i190
@@ -211,7 +207,7 @@ graph TD
     direction LR
     i12336[ConPty WriteFile's<br>on newlines #12336]
     click i12336 "https://github.com/microsoft/terminal/issues/12336"
-    i262[Overlapped I/O<br>#262]
+    i262[Overlapped I/O<br>#262]:::done
     click i262 "https://github.com/microsoft/terminal/issues/262"
     i5228[ScrollFrame optimizations<br>#5228]
     click i5228 "https://github.com/microsoft/terminal/issues/5228"
@@ -219,7 +215,7 @@ graph TD
     click i4003 "https://github.com/microsoft/terminal/issues/4003"
 
 
-    i15976[in-proc conpty<br>#15976]
+    i15976[in-proc conpty<br>#15976]:::progress
     click i15976 "https://github.com/microsoft/terminal/issues/15976"
     i10639[GCSBIEx doesn't return the<br> real palette#10639]
     click i10639 "https://github.com/microsoft/terminal/issues/10639"
@@ -233,9 +229,9 @@ graph TD
     i4129 --> i10462
     end
 
-    i10001[passthrough mode<br>#10001, #1173]
+    i10001[passthrough mode<br>#10001, #1173]:::done
     click i10001 "https://github.com/microsoft/terminal/issues/10001"
-    i448[sixel<br>#448]
+    i448[sixel<br>#448]:::progress
     click i448 "https://github.com/microsoft/terminal/issues/448"
     i5746[other image<br>formats #5746]
     click i5746 "https://github.com/microsoft/terminal/issues/5746"
