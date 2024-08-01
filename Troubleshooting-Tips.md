@@ -84,7 +84,7 @@ If it doesn't, then something's _really_ messed up.
 1. Download the [`Terminal.wprp` file from this repository](https://github.com/microsoft/terminal/blob/main/src/Terminal.wprp) somewhere on your PC. For example, let's put the file at `C:\path\to\Terminal.wprp`
 2. From an elevated commandline, run:
 ```
-wpr -start C:\path\to\Terminal.wprp!Terminal.Verbose
+wpr -start C:\path\to\Terminal.wprp!DefTerm.Verbose
 ```
 3. Reproduce the error.
 4. Go back to the elevated commandline window and run:
