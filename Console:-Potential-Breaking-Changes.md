@@ -1,8 +1,6 @@
 ## Shipped (GA)
 
-None.
-
-## Shipped (Insiders)
+### Windows 24H2
 
 - **`CHAR_INFO`s are now strictly sanitized**<br>
   Up until [#13321](https://github.com/microsoft/terminal/pull/13321) it was possible to treat the terminal as a strict NxM matrix of text storage. Since conhost's text renderer only used the leading half of a 2-column wide glyph (the `COMMON_LVB_LEADING_BYTE`) you could put anything you wanted to into the trailing half and "smuggle" data. This change makes this impossible and will now also ignore the trailing half when being read from console APIs. This however breaks any application that tries to read wide glyphs with `ReadConsoleOutputW` that were previously written with `WriteConsoleOutputA`, as this previously returned 2 `CHAR_INFO`s containing some `UnicodeChar`, followed by a `0xFFFF`, but now will return that `UnicodeChar` twice. Concatenating the `CHAR_INFO`s into a string for instance, will now be broken.
@@ -29,6 +27,8 @@ None.
   - **Ingested In**: !9777763
   - **First Insider Release**: [10.0.26040.0](https://blogs.windows.com/windows-insider/2024/01/26/announcing-windows-11-insider-preview-build-26040-canary-channel/)
   - **Servicing Candidate**: No
+
+## Shipped (Insiders)
 
 ## Unshipped, Uningested into Windows
 
