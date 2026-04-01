@@ -1,6 +1,9 @@
 
 # Capturing and sending dumps
 
+> [!WARNING]
+> Dump files will contain the entire screen contents for all Terminal windows, or the specific console window if you are targeting `conhost.exe`. Please consider that before following these steps, be careful who you share them with and how you share them, and limit your reproduction steps to capture as little incidental data as possible.
+
 ## Capture with Task Manager
 
 When the Terminal is frozen like this, could you grab a dump with Task Manager and send it to us? 
@@ -80,6 +83,9 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\App Paths\wt.exe
 If it doesn't, then something's _really_ messed up. 
 
 # Capturing a Debug ETL Trace
+
+> [!WARNING]
+> Trace files will contain all input and output for all console applications that occurs during the trace duration. Please consider that before following these steps, be careful who you share them with and how you share them, and limit your traces to only short periods of time to avoid capturing any sensitive details.
 
 1. Download the [`Terminal.wprp` file from this repository](https://github.com/microsoft/terminal/blob/main/src/Terminal.wprp) somewhere on your PC. For example, let's put the file at `C:\path\to\Terminal.wprp`
 2. From an elevated commandline, run:
